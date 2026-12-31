@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import math
 import argparse
 from pathlib import Path
@@ -30,15 +32,17 @@ def parse_args() -> argparse.Namespace():
         argparse.Namespace: Parsed command-line arguments containing:
 
             - input (str): Path to the input SMILES file.
-            - rotation (float): Counter clockwise rotation angle in degrees.
+            - rotate (float): Counter clockwise rotation angle in degrees.
     """
     parser = argparse.ArgumentParser(description="Generate 2D chemical\
             structure diagrams in SVG format from canonical SMILES\
             strings using Python's rdkit module.")
-    parser.add_argument('--input', '-i',
-        help='SMILES string inputvfile', required=True)
-    parser.add_argument('--rotation', '-r', type=float, default=0,
-        help='Specify counter clockwise rotation angle in degrees [0]')
+    parser.add_argument('-i', '--input',
+        help='SMILES string input file path', required=True)
+    parser.add_argument('-r', '--rotate', type=float, default=0,
+        help='Rotation angle in degrees')
+    parser.add_argument('-o', '--output',
+        help='SVG output file path')
     return parser.parse_args()
 
 
@@ -79,7 +83,7 @@ def rotate_molecule_2d(mol, angle_degrees: float) -> None:
         conformer.SetAtomPosition(i, Point3D(x_new, y_new, pos.z))
 
 
-def smiles_to_svg(mol_string: str, size, rotation: float = 0) -> str:
+def smiles_to_svg(mol_string: str, size, rotate: float = 0) -> str:
     """Generate an SVG depiction of a molecule from a SMILES string.
 
     The molecule is converted from SMILES, assigned 2D coordinates,
@@ -102,8 +106,8 @@ def smiles_to_svg(mol_string: str, size, rotation: float = 0) -> str:
     
     rdDepictor.Compute2DCoords(mol)
 
-    if rotation != 0:
-        rotate_molecule_2d(mol, rotation)
+    if rotate != 0:
+        rotate_molecule_2d(mol, rotate)
     
     drawer = rdMolDraw2D.MolDraw2DSVG(size, size)
     
@@ -136,11 +140,15 @@ if __name__ == "__main__":
     args = parse_args()
      
     input_file = args.input
-    output_file = Path(input_file).with_suffix(".svg")
+    
+    if args.output:
+        output_file = args.output
+    else:
+        output_file = Path(input_file).with_suffix(".svg")
 
     molstring = read_smiles_file(input_file)
    
-    svg = smiles_to_svg(molstring, size=IMAGE_SIZE, rotation=args.rotation)
+    svg = smiles_to_svg(molstring, size=IMAGE_SIZE, rotate=args.rotate)
     
     write_svg(svg, output_file)
     print(f"Output written to {output_file}")
