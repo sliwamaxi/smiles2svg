@@ -21,8 +21,20 @@
 ## Installation
 
 ```bash
-git clone [https://github.com/sliwamaxi/smiles2svg.git](https://github.com/sliwamaxi/smiles2svg.git)
+# Clone GitHub repository
+git clone https://github.com/sliwamaxi/smiles2svg.git
+
+# Change into package directory
 cd smiles2svg
+```
+
+```bash
+# Conda / Mamba users
+conda install -c conda-forge rdkit
+```
+
+```bash
+# pip / venv users
 pip install -r requirements.txt
 ```
 
