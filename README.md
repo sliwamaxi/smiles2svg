@@ -1,6 +1,6 @@
 # smiles2svg
 
-`smiles2svg` is a lightweight Python command-line tool that converts canonical SMILES strings into scalable 2D molecular structure diagrams in SVG format using [RDKit](https://www.rdkit.org/).
+`smiles2svg` is a lightweight Python command-line tool that converts canonical [SMILES](https://en.wikipedia.org/wiki/Simplified_Molecular_Input_Line_Entry_System) strings into scalable 2D molecular structure diagrams in [SVG](https://en.wikipedia.org/wiki/SVG) format using [RDKit](https://www.rdkit.org/).
 
 ![Caffeine molecular structure](caffeine.svg)
 *Figure 1. Caffeine structure (`CN1C=NC2=C1C(=O)N(C(=O)N2C)C`), rendered with `smiles2svg` at 160° counterclockwise rotation.*
